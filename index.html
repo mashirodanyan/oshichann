@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>オタクタイプ診断｜あなたの沼り方は？</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      margin: 0;
+      padding: 20px 8px;
+      background: #ffe0f3;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 16px auto 32px;
+      background: #ffffff;
+      padding: 0 16px 24px;
+      border-radius: 18px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #ffb347, #ff6f91);
+      margin: -16px -16px 16px;
+      padding: 20px 18px 18px;
+      border-radius: 18px 18px 12px 12px;
+      color: #ffffff;
+    }
+
+    .hero-tag {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      margin-bottom: 4px;
+      opacity: 0.9;
+    }
+
+    .hero h1 {
+      font-size: 22px;
+      margin: 0 0 4px;
+    }
+
+    .hero-sub {
+      font-size: 12px;
+      margin: 0;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 12px;
+      color: #666;
+      margin: 16px 0 20px;
+    }
+
+    .question {
+      margin-bottom: 18px;
+    }
+
+    .question-title {
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .option {
+  display: block;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff4fb;                /* やさしいピンク */
+  color: #333;
+  font-size: 13px;
+  border: 1.5px solid #ffb6da;        /* ピンクの枠 */
+  box-shadow: 0 3px 0 #ffcfe7;        /* 下に影 */
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+/* 触ったときのアクセント */
+.option:hover {
+  background: #ffeaf6;
+}
+
+/* 押したとき（選択中）の色 */
+.option:has(input:checked) {
+  background: #ffdaf1;
+  border-color: #ff92c7;
+  box-shadow: 0 3px 0 #ff9bcf;
+}
+
+
+    .option input {
+      margin-right: 8px;
+    }
+
+    .option:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #333;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff8ccf, #ff5fa2);
+      color: #fff;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .result {
+      margin-top: 24px;
+      padding: 16px 14px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #fff7ff, #ffffff);
+      border: 2px solid #ffd6e9;
+      display: none;
+    }
+
+    .result-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .result-type {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .result-desc {
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .result-sub {
+      font-size: 12px;
+      color: #666;
+    }
+
+    .footer-note {
+      margin-top: 10px;
+      font-size: 11px;
+      color: #999;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <p class="hero-tag">OTAKU TYPE SHINDAN</p>
+      <h1>オタクタイプ診断</h1>
+      <p class="hero-sub">あなたの沼り方、もっと深掘りしちゃいます。</p>
+    </div>
+
+    <div class="subtitle">
+      7問でわかるオタクタイプ診断。友だちと結果を見せ合って遊んでね🫶
+    </div>
+
+    <!-- Q1 -->
+    <div class="question">
+      <div class="question-title">Q1. 給料日きたらまず何する？</div>
+      <label class="option">
+        <input type="radio" name="q1" value="A">
+        A：遠征含めて現場スケジュール組む
+      </label>
+      <label class="option">
+        <input type="radio" name="q1" value="B">
+        B：美容院・ネイル・新しい服の予約を入れる
+      </label>
+      <label class="option">
+        <input type="radio" name="q1" value="C">
+        C：とりあえず貯金。無理しない
+      </label>
+      <label class="option">
+        <input type="radio" name="q1" value="D">
+        D：とりあえずSNSでポストして「散財宣言」する
+      </label>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question">
+      <div class="question-title">Q2. ライブの当落、落ちちゃった…どうする？</div>
+      <label class="option">
+        <input type="radio" name="q2" value="A">
+        A：とりあえず他公演・他会場の募集を血眼で探す
+      </label>
+      <label class="option">
+        <input type="radio" name="q2" value="B">
+        B：友だちとカフェ行って自撮りしながら愚痴る
+      </label>
+      <label class="option">
+        <input type="radio" name="q2" value="C">
+        C：諦めて一旦無かったことにする
+      </label>
+      <label class="option">
+        <input type="radio" name="q2" value="D">
+        D：当たった人のレポを死ぬほど見る
+      </label>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question">
+      <div class="question-title">Q3. グッズの様子は？</div>
+      <label class="option">
+        <input type="radio" name="q3" value="A">
+        A：現場ごとにアクスタ増殖中。棚が足りない
+      </label>
+      <label class="option">
+        <input type="radio" name="q3" value="B">
+        B：写真映えするものだけ、綺麗にレイアウト
+      </label>
+      <label class="option">
+        <input type="radio" name="q3" value="C">
+        C：特に集めていない。最低限だけ
+      </label>
+      <label class="option">
+        <input type="radio" name="q3" value="D">
+        D：パンフ、生写真、トレカを厳重にファイルに保管
+      </label>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question">
+      <div class="question-title">Q4. 推し関連で一番時間使ってるのは？</div>
+      <label class="option">
+        <input type="radio" name="q4" value="A">
+        A：チケット確保＆遠征の予定立て
+      </label>
+      <label class="option">
+        <input type="radio" name="q4" value="B">
+        B：現場用の服・メイク・ネイルの準備
+      </label>
+      <label class="option">
+        <input type="radio" name="q4" value="C">
+        C：家で配信や過去動画を見て静かに満足する
+      </label>
+      <label class="option">
+        <input type="radio" name="q4" value="D">
+        D：ポスト作成・加工・レポ、エゴサ
+      </label>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question">
+      <div class="question-title">Q5. 推しがちょっとした炎上をしたら？</div>
+      <label class="option">
+        <input type="radio" name="q5" value="A">
+        A：とりあえず現場での様子を確かめたくなる
+      </label>
+      <label class="option">
+        <input type="radio" name="q5" value="B">
+        B：経緯・ソースを全部調べて「これ実は…」って解説したくなる
+      </label>
+      <label class="option">
+        <input type="radio" name="q5" value="C">
+        C：特に興味ないのでスルー
+      </label>
+      <label class="option">
+        <input type="radio" name="q5" value="D">
+        D：空気読みながら、擁護ポストとネタポストのバランスを考える
+      </label>
+    </div>
+
+    <!-- Q6 -->
+    <div class="question">
+      <div class="question-title">Q6. 友だちとの会話、推しの話の割合は？</div>
+      <label class="option">
+        <input type="radio" name="q6" value="A">
+        A：9割くらい。友だち＝現場仲間
+      </label>
+      <label class="option">
+        <input type="radio" name="q6" value="B">
+        B：写真見せながら「今日のビジュどう？」って聞きがち
+      </label>
+      <label class="option">
+        <input type="radio" name="q6" value="C">
+        C：特にしない or 秘密にしている
+      </label>
+      <label class="option">
+        <input type="radio" name="q6" value="D">
+        D：バズった自分のポスト見せて「これ私なんだけどw」って言いがち
+      </label>
+    </div>
+
+    <!-- Q7 -->
+    <div class="question">
+      <div class="question-title">Q7. 神席チケットが1枚だけ余った。誰誘う？</div>
+      <label class="option">
+        <input type="radio" name="q7" value="A">
+        A：毎回一緒に現場行ってる戦友
+      </label>
+      <label class="option">
+        <input type="radio" name="q7" value="B">
+        B：自分を一番盛れる写真撮ってくれる子
+      </label>
+      <label class="option">
+        <input type="radio" name="q7" value="C">
+        C：考察語っても引かない & 静かに見てくれる子
+      </label>
+      <label class="option">
+        <input type="radio" name="q7" value="D">
+        D：レポ上手くてSNSで拡散してくれそうな子
+      </label>
+    </div>
+
+    <button onclick="diagnose()">結果を見る</button>
+
+    <div id="result" class="result">
+      <div class="result-title">👛診断結果👛</div>
+      <div id="result-type" class="result-type"></div>
+      <div id="result-desc" class="result-desc"></div>
+      <div id="result-sub" class="result-sub"></div>
+    <div style="margin-top:10px; text-align:center;">
+  <button onclick="share()">結果をXでシェアする🐦</button>
+</div>
+
+
+    <div class="footer-note">
+      ※ネタ診断なので、当たってても外れてても笑って許してネ🫶
+    </div>
+
+    <div style="text-align:center; font-size:11px; color:#999; margin-top:8px;">
+      Created by ましろ 💗
+    </div>
+  </div>
+
+  
+<script>
+  function diagnose() {
+    // ① 各質問の答えを集計
+    const answers = {};
+    for (let i = 1; i <= 7; i++) {
+      const selected = document.querySelector('input[name="q' + i + '"]:checked');
+      if (!selected) {
+        alert('Q' + i + ' の答えを選んでね！');
+        return;
+      }
+      const val = selected.value;
+      answers[val] = (answers[val] || 0) + 1;
+    }
+
+    // ② A/B/C/D どれがいちばん多いか調べる
+    let maxCount = 0;
+    let maxKeys = [];
+    ['A','B','C','D'].forEach(function(key) {
+      const count = answers[key] || 0;
+      if (count > maxCount) {
+        maxCount = count;
+        maxKeys = [key];
+      } else if (count === maxCount && count > 0) {
+        maxKeys.push(key);
+      }
+    });
+
+    // ③ 結果テキストを決める
+    let typeText = '';
+    let descText = '';
+    let subText = '';
+
+    if (maxKeys.length > 1) {
+      typeText = '混合型ハイブリッドオタク';
+      descText = '日によってモードが変わるカメレオンタイプ。現場もビジュもお家時間もSNSも全部楽しめる最強タイプ。';
+      subText = '気分で楽しんでOK！';
+    } else {
+      const key = maxKeys[0];
+
+      if (key === 'A') {
+        typeText = '限界全通オタク';
+        descText = '予定表は現場で真っ黒。遠征・チケ確保・現場最優先のガチ勢。';
+        subText = '体力とお財布もたまには労ってね…！';
+      } else if (key === 'B') {
+        typeText = '量産型姫オタ';
+        descText = 'ビジュ命。服・メイク・ネイルまで全部が“現場”。';
+        subText = 'あなたの可愛さ、界隈の酸素です。';
+      } else if (key === 'C') {
+        typeText = 'ひっそり陰からオタク';
+        descText = '静かに沼り、静かに愛を深めるタイプ。省エネだけど愛は重い。';
+        subText = '自分のペースで推せるの、めちゃ良い。';
+      } else if (key === 'D') {
+        typeText = 'SNS職人オタク';
+        descText = '現場の熱量をポストに変える職人。レポ・加工はもはやコンテンツ。';
+        subText = '界隈を盛り上げてくれてありがとう！';
+      }
+    }
+
+    // ④ 画面に反映
+    document.getElementById('result-type').textContent = typeText;
+    document.getElementById('result-desc').textContent = descText;
+    document.getElementById('result-sub').textContent = subText;
+    document.getElementById('result').style.display = 'block';
+
+    // ⑤ 結果までスクロール
+    document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+  }
+  function share() {
+    const type = document.getElementById('result-type').textContent;
+
+    const text = 
+      `オタクタイプ診断やってみた！\n` +
+      `私は「${type}」タイプでした✨\n\n` +
+      `あなたもやってみて👇`;
+
+    const url = location.href;
+
+    const shareUrl =
+      `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+
+    window.open(shareUrl, '_blank');
+  }
+</script>
+
+
+</body>
+</html>
